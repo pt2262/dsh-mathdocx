@@ -1,0 +1,53 @@
+{
+  "name": "dsh-mathdocx",
+  "version": "0.1.0",
+  "description": "Markdown + LaTeX → .docx，公式为 Word 原生 Office Math（OMML），可编辑可打印。DeepSeek Harness 插件。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale/*.json",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "docx",
+    "word",
+    "latex",
+    "omml",
+    "math",
+    "office"
+  ],
+  "author": "pt2262",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pt2262/dsh-mathdocx.git"
+  },
+  "homepage": "https://github.com/pt2262/dsh-mathdocx#readme",
+  "bugs": {
+    "url": "https://github.com/pt2262/dsh-mathdocx/issues"
+  }
+}

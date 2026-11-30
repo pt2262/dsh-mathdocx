@@ -1,0 +1,46 @@
+# dsh-mathdocx
+
+> 聊天里公式有 KaTeX，落成 Word 却只剩 Unicode 拼字或截图。这个插件补的就是这一段。
+
+DSH 插件：把带 LaTeX 的 Markdown 直接写成 `.docx`，其中 `$...$` / `$$...$$` 编成 **Word 原生公式对象（OMML）**，在 Word、WPS 里可点开编辑、可缩放、可打印。零运行时依赖，只用 Node 内置模块。
+
+## 安装
+
+```bash
+# 由 DSH 的 Plugin Manager 安装本地目录（或 Plugins → Add plugin）
+plugin_manager install_bundle  <本目录绝对路径>
+```
+
+安装后新开会话即可看到 `docx_math` 工具。
+
+## 用法
+
+```text
+docx_math(
+  content = "# 标题\n\n## 小节\n\n$Z_1=120\\pi$，故\n\n$$R=\\frac{Z_2-Z_1}{Z_2+Z_1}=-\\frac{1}{3}$$\n",
+  out     = "复习资料\\示例.docx"
+)
+```
+
+## 能力
+
+- 标题 `#/##/###`、正文、`- ` 列表、`**粗体**`
+- 行内公式 `$...$`、独立居中公式 `$$...$$`
+- 分式、根号（含 n 次根）、上下标、`\hat{}`、希腊字母、`\nabla \partial \int \oint \sum \times \cdot \pm \approx \le \ge` 等
+- 中文宋体 / 西文 Times New Roman，字号与行距可调
+
+## 限制
+
+- 只写正文：无页眉页脚、目录、编号、表格、图片。
+- 不替换 LaTeX 宏包语义，未识别的命令按名字直出。
+- 公式最终外观由 Word / WPS 渲染决定。
+
+## 开发
+
+零运行时依赖，只用 Node 内置 `zlib`/`fs`/`path`。
+
+- `lib/latex.js`：LaTeX 子集 → OMML 字符串
+- `lib/docx.js`：Markdown → document.xml，自写最小 ZIP 打包
+- `lib/index.js`：注册 `docx_math` 工具
+
+MIT License.

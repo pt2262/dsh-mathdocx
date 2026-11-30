@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Math docx (native Word equations)",
+    "description": "docx_math writes Markdown with LaTeX math into a .docx whose $...$ formulas become native Office Math objects you can edit, scale and print, instead of plain Unicode text or images.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "公式文档（Word 原生公式）",
+    "description": "用 docx_math 把带 LaTeX 公式的 Markdown 写成 .docx，$...$ 变成 Word 原生 Office Math 公式对象，可编辑、可缩放、可打印，不是 Unicode 拼字或图片。",
+    "detail": "docs/DETAIL.md"
+  }
+}
