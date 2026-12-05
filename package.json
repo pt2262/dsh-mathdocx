@@ -1,9 +1,12 @@
 {
   "name": "dsh-mathdocx",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Markdown + LaTeX → .docx，公式为 Word 原生 Office Math（OMML），可编辑可打印。DeepSeek Harness 插件。",
   "type": "module",
   "main": "lib/index.js",
+  "bin": {
+    "mathdocx": "./bin/mathdocx.mjs"
+  },
   "exports": {
     ".": "./lib/index.js",
     "./locale/*.json": "./locale/*.json",
@@ -13,6 +16,7 @@
   },
   "files": [
     "lib",
+    "bin",
     "locale/*.json",
     "docs",
     "cordis.patch.yml",

@@ -20,7 +20,7 @@ plugin_manager install_bundle  <本目录绝对路径>
 
 安装后新开会话即可看到 `docx_math` 工具。npm 包尚未发布，发布后再补 `npm i -g dsh-mathdocx` 一行。
 
-## 用法
+## 用法（DSH 工具）
 
 ```text
 docx_math(
@@ -28,6 +28,20 @@ docx_math(
   out     = "复习资料\\示例.docx"
 )
 ```
+
+## 命令行（Codex、Claude Code 或任何 agent）
+
+同一个转换器也有独立 CLI，不依赖 DSH，只要 Node ≥ 20：
+
+```bash
+git clone https://github.com/pt2262/dsh-mathdocx.git
+node dsh-mathdocx/bin/mathdocx.mjs 复习资料.md -o 复习资料.docx
+cat 推导.md | node dsh-mathdocx/bin/mathdocx.mjs - -o 推导.docx
+```
+
+参数：`--size` 字号、`--east` 中文字体、`--latin` 西文字体、`--line` 行距。
+
+**Codex 用户**：把 [`codex/SKILL.md`](codex/SKILL.md) 拷到 `~/.codex/skills/mathdocx/SKILL.md`，Codex 在处理"含公式的 Word 文档"时会自动按它调用 CLI。
 
 ## 能力
 
@@ -49,5 +63,7 @@ docx_math(
 - `lib/latex.js`：LaTeX 子集 → OMML 字符串
 - `lib/docx.js`：Markdown → document.xml，自写最小 ZIP 打包
 - `lib/index.js`：注册 `docx_math` 工具
+- `bin/mathdocx.mjs`：命令行入口（同一套转换器）
+- `codex/SKILL.md`：给 Codex 的技能说明
 
 MIT License.
