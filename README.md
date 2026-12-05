@@ -6,13 +6,19 @@ DSH 插件：把带 LaTeX 的 Markdown 直接写成 `.docx`，其中 `$...$` / `
 
 ## 安装
 
-从 GitHub Release 安装（DSH 的 Plugin Manager 接受 tarball URL）：
+**直接下载最新包**（固定地址，永远指向最新 release）：
+
+<https://github.com/pt2262/dsh-mathdocx/releases/latest/download/dsh-mathdocx.tgz>
+
+DSH 里一条命令装它：
 
 ```bash
-plugin_manager install_bundle  https://github.com/pt2262/dsh-mathdocx/releases/download/v0.1.0/dsh-mathdocx-0.1.0.tgz
+plugin_manager install_bundle  https://github.com/pt2262/dsh-mathdocx/releases/latest/download/dsh-mathdocx.tgz
 ```
 
-或在 **Plugins → Add plugin** 里填上面的 URL。也可以直接指向本地目录：
+也可以在 **Plugins → Add plugin** 里填同一个 URL。想连源码一起拿，用仓库页的 **Code → Download ZIP** 或 `git clone`。
+
+本地开发时也可以直接指向目录：
 
 ```bash
 plugin_manager install_bundle  <本目录绝对路径>
